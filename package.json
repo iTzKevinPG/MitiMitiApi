@@ -1,7 +1,7 @@
 {
-  "name": "fairsplitapi",
+  "name": "mitimitiapi",
   "version": "1.0.0",
-  "description": "FairSplit backend API (skeleton)",
+  "description": "MitiMiti backend API",
   "main": "dist/main.js",
   "scripts": {
     "start": "node dist/main.js",

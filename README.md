@@ -1,4 +1,4 @@
-﻿# FairSplit API
+﻿# MitiMiti API
 
 Backend NestJS + TypeScript alineado con la arquitectura limpia (API → application → domain → infra).
 

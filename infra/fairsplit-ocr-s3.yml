@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: FairSplit S3 bucket + IAM user for uploads (signed URLs)
+Description: MitiMiti S3 bucket + IAM user for uploads (signed URLs)
 
 Parameters:
   BucketName:
