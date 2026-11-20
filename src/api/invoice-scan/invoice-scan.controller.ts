@@ -224,12 +224,13 @@ export class InvoiceScanController {
     return this._scanService.retryScan(jobId, user?.id);
   }
 
-  private buildIpKey(request?: { headers?: Record<string, string | string[]>; ip?: string }) {
-    const forwarded = request?.headers?.['x-forwarded-for'];
-    const raw =
-      (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(',')[0]?.trim() ??
-      request?.ip ??
-      'unknown';
+  /**
+   * Identifica al invitado por IP para los límites de escaneo.
+   * Usa req.ip (resuelto por Express con `trust proxy`, ver main.ts) y NUNCA el primer valor de
+   * X-Forwarded-For: ese lo controla el cliente y permitía evadir el límite con una IP inventada.
+   */
+  private buildIpKey(request?: { ip?: string }) {
+    const raw = request?.ip ?? 'unknown';
     return createHash('sha256').update(raw).digest('hex').slice(0, 32);
   }
 }

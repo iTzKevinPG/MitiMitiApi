@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import { ValidationError } from 'class-validator';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './shared/filters/http-exception.filter';
@@ -17,7 +18,11 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // Railway pone un proxy delante: confiar en un salto hace que req.ip sea la IP real del visitante
+  // (la última de X-Forwarded-For, la que añade Railway) y no algo que el cliente pueda inventar.
+  // Sin esto, el ThrottlerGuard global veía a todos los usuarios como una sola IP.
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.useGlobalPipes(
     new ValidationPipe({
