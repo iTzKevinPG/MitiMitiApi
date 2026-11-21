@@ -25,3 +25,6 @@ postgres-data
 Thumbs.db
 .idea
 *.swp
+
+# Railway: copia local para deshacer el cutover (railway config migrate undo)
+.railway/.cac-migration.json
